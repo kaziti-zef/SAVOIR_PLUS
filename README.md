@@ -57,7 +57,9 @@ Mot de passe commun : `Savoir2026!`
 
 | Rôle | E-mail | Classe |
 | --- | --- | --- |
+| Superadministrateur | `superadmin@savoirplus.test` | |
 | Administrateur | `admin@savoirplus.test` | |
+| Enseignant | `enseignant@savoirplus.test` | |
 | Élève | `eleve@savoirplus.test` | 6e |
 | Élève | `technique@savoirplus.test` | 1ère année technique |
 | Élève | `anglophone@savoirplus.test` | Upper Sixth |

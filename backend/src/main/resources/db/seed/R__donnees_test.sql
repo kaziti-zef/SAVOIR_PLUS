@@ -88,7 +88,9 @@ FROM (VALUES
     (2, 'ELEVE', 'Ndiaye', 'Awa', 'eleve@savoirplus.test', '600000002', TRUE, 1),
     (3, 'ELEVE', 'Mbarga', 'Paul', 'technique@savoirplus.test', '600000003', TRUE, 7),
     (4, 'ELEVE', 'Tabe', 'Grace', 'anglophone@savoirplus.test', '600000004', TRUE, 12),
-    (5, 'ELEVE', 'Essomba', 'Marc', 'desactive@savoirplus.test', '600000005', FALSE, 1)
+    (5, 'ELEVE', 'Essomba', 'Marc', 'desactive@savoirplus.test', '600000005', FALSE, 1),
+    (6, 'SUPER_ADMIN', 'Savoir+', 'Superadmin', 'superadmin@savoirplus.test', '600000006', TRUE, NULL),
+    (7, 'ENSEIGNANT', 'Fotso', 'Claire', 'enseignant@savoirplus.test', '600000007', TRUE, NULL)
 ) AS u (id, role, nom, prenom, email, telephone, actif, classe_id);
 
 -- La meme video de demonstration libre de droits (MDN, 5 secondes) sert pour toutes les lecons.
