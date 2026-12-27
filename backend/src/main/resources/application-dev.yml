@@ -1,0 +1,6 @@
+# Developpement seulement : le seed VIDE puis remplit les tables.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+    # Une migration plus ancienne peut arriver apres une plus recente quand deux branches fusionnent
+    out-of-order: true

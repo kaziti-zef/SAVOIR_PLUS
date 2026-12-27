@@ -1,0 +1,14 @@
+# Facultatif : PostgreSQL sans l'installer. Lancer : docker compose up -d
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${DB_NAME:-savoirplus}
+      POSTGRES_USER: ${DB_USER:-savoirplus}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copiez .env.example en .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - donnees:/var/lib/postgresql
+volumes:
+  donnees:

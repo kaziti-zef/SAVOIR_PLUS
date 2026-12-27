@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: savoirplus
+  config:
+    # Lit le fichier .env a la racine du depot, que l'on soit dans backend/ ou a la racine
+    import: "optional:file:../.env[.properties],optional:file:.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:savoirplus}
+    username: ${DB_USER:savoirplus}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway cree les tables, Hibernate verifie seulement
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+savoirplus:
+  front-url: ${FRONT_URL:http://localhost:5173}
