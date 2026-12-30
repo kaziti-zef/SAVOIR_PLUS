@@ -16,21 +16,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class MatiereController {
 
-    private final MatiereService subjectService;
+    private final MatiereService matiereService;
 
-    public MatiereController(MatiereService subjectService) {
-        this.subjectService = subjectService;
+    public MatiereController(MatiereService matiereService) {
+        this.matiereService = matiereService;
     }
 
     @GetMapping("/api/matieres")
-    List<MatiereResponse> list(@RequestParam(required = false) Long systemId) {
-        return subjectService.list(systemId);
+    List<MatiereResponse> lister(@RequestParam(required = false) Long systemeId) {
+        return matiereService.lister(systemeId);
     }
 
     /** Sous /api/admin : SecurityConfig refuse les eleves. */
     @PostMapping("/api/admin/matieres")
     @ResponseStatus(HttpStatus.CREATED)
-    MatiereResponse create(@Valid @RequestBody MatiereRequest request) {
-        return subjectService.create(request);
+    MatiereResponse creer(@Valid @RequestBody MatiereRequest demande) {
+        return matiereService.creer(demande);
     }
 }

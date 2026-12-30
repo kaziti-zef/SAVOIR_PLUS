@@ -4,23 +4,21 @@ import cm.savoirplus.taxonomie.entity.Classe;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
 @DiscriminatorValue("ELEVE")
 public class Eleve extends Utilisateur{
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "classe_id")
-    private Classe schoolClass;
+    private Classe classe;
 
     protected Eleve(){
     }
 
-    public Eleve(String lastName, String firstName, String email, String passwordHash, String phone, Classe schoolClass){
-        super(lastName, firstName, email, passwordHash, phone);
-        this.schoolClass = schoolClass;
+    public Eleve(String nom, String prenom, String email, String motDePasseHache, String telephone, Classe classe){
+        super(nom, prenom, email, motDePasseHache, telephone);
+        this.classe = classe;
     }
 
-    public Classe getSchoolClass(){return this.schoolClass;}
+    public Classe getClasse(){return this.classe;}
 }

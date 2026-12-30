@@ -6,5 +6,5 @@ import cm.savoirplus.utilisateur.dto.InscriptionRequest;
 /** Ce qui touche a l'acces au compte. */
 public interface AuthService {
 
-    EleveResponse register(InscriptionRequest request);
+    EleveResponse inscrire(InscriptionRequest demande);
 }

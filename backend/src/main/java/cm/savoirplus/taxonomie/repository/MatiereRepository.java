@@ -7,9 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 /** Spring Data ecrit les requetes SQL a partir du nom des methodes. */
 public interface MatiereRepository extends JpaRepository<Matiere, Long> {
 
-    List<Matiere> findAllByOrderByNameAsc();
+    List<Matiere> findAllByOrderByNomAsc();
 
-    List<Matiere> findBySystemIdOrderByNameAsc(Long systemId);
+    List<Matiere> findBySystemeIdOrderByNomAsc(Long systemeId);
 
-    boolean existsBySystemIdAndCode(Long systemId, String code);
+    boolean existsBySystemeIdAndCode(Long systemeId, String code);
 }

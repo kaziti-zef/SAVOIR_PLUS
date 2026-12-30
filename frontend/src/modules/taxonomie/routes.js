@@ -1,8 +1,8 @@
 export default [
   {
     path: 'matieres', // sans "/" au debut : la page s'affiche dans le cadre
-    name: 'subjects',
+    name: 'matieres',
     component: () => import('./views/MatieresView.vue'),
-    meta: { layout: 'student' },
+    meta: { cadre: 'eleve' },
   },
 ]

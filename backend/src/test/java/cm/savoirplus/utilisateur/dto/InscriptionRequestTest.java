@@ -14,70 +14,70 @@ import org.junit.jupiter.api.Test;
 /** Teste les annotations de InscriptionRequest : quels champs sont refuses, sans demarrer Spring. */
 class InscriptionRequestTest {
 
-    private static ValidatorFactory factory;
-    private static Validator validator;
+    private static ValidatorFactory fabrique;
+    private static Validator validateur;
 
     @BeforeAll
-    static void open() {
-        factory = Validation.buildDefaultValidatorFactory();
-        validator = factory.getValidator();
+    static void ouvrir() {
+        fabrique = Validation.buildDefaultValidatorFactory();
+        validateur = fabrique.getValidator();
     }
 
     @AfterAll
-    static void close() {
-        factory.close();
+    static void fermer() {
+        fabrique.close();
     }
 
     @Test
-    void acceptsAValidRequest() {
-        assertThat(rejectedFields(request("lea@test.cm", "699000000", "Secret123"))).isEmpty();
+    void accepteUneDemandeValide() {
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "Secret123"))).isEmpty();
     }
 
     @Test
-    void requiresAllFields() {
-        assertThat(rejectedFields(new InscriptionRequest(null, null, null, null, null, null)))
-                .containsExactlyInAnyOrder("lastName", "firstName", "email", "phone", "password", "classId");
+    void exigeTousLesChamps() {
+        assertThat(champsRefuses(new InscriptionRequest(null, null, null, null, null, null)))
+                .containsExactlyInAnyOrder("nom", "prenom", "email", "telephone", "motDePasse", "classeId");
     }
 
     @Test
-    void rejectsBlankFields() {
-        assertThat(rejectedFields(new InscriptionRequest("  ", "  ", "  ", "  ", "          ", 1L)))
-                .containsExactlyInAnyOrder("lastName", "firstName", "email", "phone", "password");
+    void refuseLesChampsRemplisDEspaces() {
+        assertThat(champsRefuses(new InscriptionRequest("  ", "  ", "  ", "  ", "          ", 1L)))
+                .containsExactlyInAnyOrder("nom", "prenom", "email", "telephone", "motDePasse");
     }
 
     @Test
-    void rejectsAMalformedEmail() {
-        assertThat(rejectedFields(request("lea.test.cm", "699000000", "Secret123"))).containsExactly("email");
+    void refuseUnEmailMalForme() {
+        assertThat(champsRefuses(demande("lea.test.cm", "699000000", "Secret123"))).containsExactly("email");
     }
 
     @Test
-    void rejectsATooShortPassword() {
-        assertThat(rejectedFields(request("lea@test.cm", "699000000", "a".repeat(7)))).containsExactly("password");
-        assertThat(rejectedFields(request("lea@test.cm", "699000000", "a".repeat(8)))).isEmpty();
+    void refuseUnMotDePasseTropCourt() {
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(7)))).containsExactly("motDePasse");
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(8)))).isEmpty();
     }
 
     /** Au-dela de 72 octets, BCrypt refuse de hacher : sans cette limite, le serveur plante. */
     @Test
-    void rejectsATooLongPassword() {
-        assertThat(rejectedFields(request("lea@test.cm", "699000000", "a".repeat(72)))).isEmpty();
-        assertThat(rejectedFields(request("lea@test.cm", "699000000", "a".repeat(73)))).containsExactly("password");
+    void refuseUnMotDePasseTropLong() {
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(72)))).isEmpty();
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(73)))).containsExactly("motDePasse");
     }
 
     /** Les limites sont celles des colonnes de la table utilisateur. */
     @Test
-    void rejectsValuesLongerThanTheColumns() {
-        assertThat(rejectedFields(new InscriptionRequest(
+    void refuseCeQuiDepasseLaTailleDesColonnes() {
+        assertThat(champsRefuses(new InscriptionRequest(
                 "a".repeat(101), "a".repeat(101), "lea@test.cm", "6".repeat(21), "Secret123", 1L)))
-                .containsExactlyInAnyOrder("lastName", "firstName", "phone");
+                .containsExactlyInAnyOrder("nom", "prenom", "telephone");
     }
 
-    private static InscriptionRequest request(String email, String phone, String password) {
-        return new InscriptionRequest("Kamga", "Léa", email, phone, password, 1L);
+    private static InscriptionRequest demande(String email, String telephone, String motDePasse) {
+        return new InscriptionRequest("Kamga", "Léa", email, telephone, motDePasse, 1L);
     }
 
-    private static Set<String> rejectedFields(InscriptionRequest request) {
-        return validator.validate(request).stream()
-                .map(violation -> violation.getPropertyPath().toString())
+    private static Set<String> champsRefuses(InscriptionRequest demande) {
+        return validateur.validate(demande).stream()
+                .map(erreur -> erreur.getPropertyPath().toString())
                 .collect(Collectors.toSet());
     }
 }

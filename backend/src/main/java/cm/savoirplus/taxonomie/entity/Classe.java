@@ -1,6 +1,5 @@
 package cm.savoirplus.taxonomie.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -15,10 +14,8 @@ public class Classe {
     private Long id;
     
     private String code;
-    @Column(name = "nom")
-    private String name;
-    @Column(name = "ordre")
-    private Integer displayOrder;
+    private String nom;
+    private Integer ordre;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Cycle cycle;
@@ -29,8 +26,8 @@ public class Classe {
     public Classe(Long i, String c, String n, Integer o, Cycle cyc){
         id = i;
         code = c;
-        name = n;
-        displayOrder = o;
+        nom = n;
+        ordre = o;
         cycle = cyc;
     }
 
@@ -40,11 +37,11 @@ public class Classe {
 
     public String getCode(){return code;}
 
-    public String getName() {
-        return name;
+    public String getNom() {
+        return nom;
     }
 
-    public Integer getDisplayOrder(){return displayOrder;}
+    public Integer getOrdre(){return ordre;}
 
     public Cycle getCycle() {
         return cycle;

@@ -33,74 +33,74 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @ExtendWith(MockitoExtension.class)
 class AuthServiceImplTest {
 
-    private static final String PASSWORD = "Secret123";
-    private static final Classe GRADE_6 = new Classe(1L, "6E", "6e", 1,
+    private static final String MOT_DE_PASSE = "Secret123";
+    private static final Classe SIXIEME = new Classe(1L, "6E", "6e", 1,
             new Cycle(1L, "Premier cycle", 1,
                     new TypeEnseignement(1L, "ESG", "Enseignement secondaire général",
                             new SystemeEducatif(1L, "Francophone"))));
 
     @Mock
-    private UtilisateurRepository users;
+    private UtilisateurRepository utilisateurs;
     @Mock
     private ClasseService classes;
     @Spy
-    private PasswordEncoder encoder = new BCryptPasswordEncoder();
+    private PasswordEncoder encodeur = new BCryptPasswordEncoder();
     @InjectMocks
     private AuthServiceImpl service;
 
     @Test
-    void registersAStudentInTheirClass() {
-        prepareAValidRegistration();
+    void inscritUnEleveDansSaClasse() {
+        preparerUneInscriptionValide();
 
-        EleveResponse response = service.register(request(1L));
+        EleveResponse reponse = service.inscrire(demande(1L));
 
-        assertThat(response.lastName()).isEqualTo("Kamga");
-        assertThat(response.firstName()).isEqualTo("Léa");
-        assertThat(response.email()).isEqualTo("lea@test.cm");
-        assertThat(response.phone()).isEqualTo("699000000");
-        assertThat(response.classId()).isEqualTo(1L);
-        assertThat(response.className()).isEqualTo("6e");
+        assertThat(reponse.nom()).isEqualTo("Kamga");
+        assertThat(reponse.prenom()).isEqualTo("Léa");
+        assertThat(reponse.email()).isEqualTo("lea@test.cm");
+        assertThat(reponse.telephone()).isEqualTo("699000000");
+        assertThat(reponse.classeId()).isEqualTo(1L);
+        assertThat(reponse.classeNom()).isEqualTo("6e");
     }
 
     @Test
-    void storesAHashedPassword() {
-        prepareAValidRegistration();
+    void enregistreUnMotDePasseHache() {
+        preparerUneInscriptionValide();
 
-        service.register(request(1L));
+        service.inscrire(demande(1L));
 
-        ArgumentCaptor<Eleve> saved = ArgumentCaptor.forClass(Eleve.class);
-        verify(users).save(saved.capture());
-        String passwordHash = saved.getValue().getPasswordHash();
-        assertThat(passwordHash).isNotEqualTo(PASSWORD);
-        assertThat(encoder.matches(PASSWORD, passwordHash)).isTrue();
+        ArgumentCaptor<Eleve> enregistre = ArgumentCaptor.forClass(Eleve.class);
+        verify(utilisateurs).save(enregistre.capture());
+        String hache = enregistre.getValue().getMotDePasseHache();
+        assertThat(hache).isNotEqualTo(MOT_DE_PASSE);
+        assertThat(encodeur.matches(MOT_DE_PASSE, hache)).isTrue();
     }
 
     @Test
-    void rejectsAnUnknownClass() {
-        when(classes.findById(99L)).thenThrow(new RessourceIntrouvableException("This class does not exist."));
+    void refuseUneClasseInconnue() {
+        when(classes.trouver(99L)).thenThrow(new RessourceIntrouvableException("Cette classe n'existe pas."));
 
-        assertThatThrownBy(() -> service.register(request(99L)))
+        assertThatThrownBy(() -> service.inscrire(demande(99L)))
                 .isInstanceOf(RessourceIntrouvableException.class);
-        verify(users, never()).save(any());
+        verify(utilisateurs, never()).save(any());
     }
 
     @Test
-    void rejectsAnEmailAlreadyInUse() {
+    void refuseUnEmailDejaUtilise() {
         // lenient : le test passe que l'on verifie la classe avant ou apres l'e-mail
-        lenient().when(classes.findById(1L)).thenReturn(GRADE_6);
-        when(users.existsByEmailIgnoreCase("lea@test.cm")).thenReturn(true);
+        lenient().when(classes.trouver(1L)).thenReturn(SIXIEME);
+        when(utilisateurs.existsByEmailIgnoreCase("lea@test.cm")).thenReturn(true);
 
-        assertThatThrownBy(() -> service.register(request(1L)))
+        assertThatThrownBy(() -> service.inscrire(demande(1L)))
                 .isInstanceOf(RegleMetierException.class);
-        verify(users, never()).save(any());
+        verify(utilisateurs, never()).save(any());
     }
 
-    private void prepareAValidRegistration() {
-        when(classes.findById(1L)).thenReturn(GRADE_6);
-        when(users.save(any(Eleve.class))).thenAnswer(invocation -> invocation.getArgument(0));
+    private void preparerUneInscriptionValide() {
+        when(classes.trouver(1L)).thenReturn(SIXIEME);
+        when(utilisateurs.save(any(Eleve.class))).thenAnswer(appel -> appel.getArgument(0));
     }
 
-    private static InscriptionRequest request(Long classId) {
-        return new InscriptionRequest("Kamga", "Léa", "lea@test.cm", "699000000", PASSWORD, classId);
+    private static InscriptionRequest demande(Long classeId) {
+        return new InscriptionRequest("Kamga", "Léa", "lea@test.cm", "699000000", MOT_DE_PASSE, classeId);
     }
 }

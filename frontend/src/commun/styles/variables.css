@@ -1,18 +1,18 @@
 /* Couleurs PROVISOIRES, a remplacer par celles choisies par l'equipe. */
 :root {
-  --color-primary: #1d4ed8;
-  --color-on-primary: #ffffff;
-  --color-accent: #f59e0b;
-  --color-danger: #dc2626;
-  --color-text: #1f2937;
-  --color-text-muted: #4b5563;
-  --color-background: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-border: #cbd5e1;
+  --couleur-primaire: #1d4ed8;
+  --couleur-sur-primaire: #ffffff;
+  --couleur-accent: #f59e0b;
+  --couleur-danger: #dc2626;
+  --couleur-texte: #1f2937;
+  --couleur-texte-discret: #4b5563;
+  --couleur-fond: #f1f5f9;
+  --couleur-surface: #ffffff;
+  --couleur-bordure: #cbd5e1;
 
-  --space-s: 8px;
-  --space-m: 16px;
-  --space-l: 32px;
-  --radius: 8px;
-  --font: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --espace-s: 8px;
+  --espace-m: 16px;
+  --espace-l: 32px;
+  --rayon: 8px;
+  --police: system-ui, 'Segoe UI', Roboto, sans-serif;
 }

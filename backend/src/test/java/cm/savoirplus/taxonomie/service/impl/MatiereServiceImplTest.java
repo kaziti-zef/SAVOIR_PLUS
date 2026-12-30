@@ -29,39 +29,39 @@ class MatiereServiceImplTest {
     private static final SystemeEducatif FRANCOPHONE = new SystemeEducatif(1L, "Francophone");
 
     @Mock
-    private MatiereRepository subjects;
+    private MatiereRepository matieres;
     @Mock
-    private SystemeEducatifRepository systems;
+    private SystemeEducatifRepository systemes;
     @InjectMocks
     private MatiereServiceImpl service;
 
     @Test
-    void createsASubject() {
-        when(systems.findById(1L)).thenReturn(Optional.of(FRANCOPHONE));
-        when(subjects.save(any(Matiere.class))).thenAnswer(invocation -> invocation.getArgument(0));
+    void creeUneMatiere() {
+        when(systemes.findById(1L)).thenReturn(Optional.of(FRANCOPHONE));
+        when(matieres.save(any(Matiere.class))).thenAnswer(appel -> appel.getArgument(0));
 
-        MatiereResponse response = service.create(new MatiereRequest("Histoire", "HIST", 1L));
+        MatiereResponse reponse = service.creer(new MatiereRequest("Histoire", "HIST", 1L));
 
-        assertThat(response.name()).isEqualTo("Histoire");
-        assertThat(response.systemId()).isEqualTo(1L);
+        assertThat(reponse.nom()).isEqualTo("Histoire");
+        assertThat(reponse.systemeId()).isEqualTo(1L);
     }
 
     @Test
-    void rejectsAnUnknownSystem() {
-        when(systems.findById(99L)).thenReturn(Optional.empty());
+    void refuseUnSystemeInconnu() {
+        when(systemes.findById(99L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.create(new MatiereRequest("Histoire", "HIST", 99L)))
+        assertThatThrownBy(() -> service.creer(new MatiereRequest("Histoire", "HIST", 99L)))
                 .isInstanceOf(RessourceIntrouvableException.class);
-        verify(subjects, never()).save(any());
+        verify(matieres, never()).save(any());
     }
 
     @Test
-    void rejectsACodeAlreadyInUse() {
-        when(systems.findById(1L)).thenReturn(Optional.of(FRANCOPHONE));
-        when(subjects.existsBySystemIdAndCode(1L, "MATH")).thenReturn(true);
+    void refuseUnCodeDejaUtilise() {
+        when(systemes.findById(1L)).thenReturn(Optional.of(FRANCOPHONE));
+        when(matieres.existsBySystemeIdAndCode(1L, "MATH")).thenReturn(true);
 
-        assertThatThrownBy(() -> service.create(new MatiereRequest("Maths", "MATH", 1L)))
+        assertThatThrownBy(() -> service.creer(new MatiereRequest("Maths", "MATH", 1L)))
                 .isInstanceOf(RegleMetierException.class);
-        verify(subjects, never()).save(any());
+        verify(matieres, never()).save(any());
     }
 }

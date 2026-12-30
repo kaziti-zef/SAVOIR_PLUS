@@ -1,6 +1,5 @@
 package cm.savoirplus.utilisateur.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,55 +17,49 @@ public abstract class Utilisateur  {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nom")
-    private String lastName;
-    @Column(name = "prenom")
-    private String firstName;
+    private String nom;
+    private String prenom;
     private String email;
-    @Column(name = "mot_de_passe_hache")
-    private String passwordHash;
-    @Column(name = "telephone")
-    private String phone;
-    @Column(name = "date_inscription")
-    private LocalDateTime registrationDate;
-    @Column(name = "actif")
-    private boolean active;
+    private String motDePasseHache;
+    private String telephone;
+    private LocalDateTime dateInscription;
+    private boolean actif;
     
     protected Utilisateur(){
     }
 
-    protected Utilisateur(String lastName, String firstName, String email, String passwordHash, String phone){
-        this.lastName = lastName;
-        this.firstName = firstName;
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.phone = phone;
-        registrationDate = LocalDateTime.now();
-        active = true;
+    protected Utilisateur(String n, String p, String e, String m, String t){
+        nom = n;
+        prenom = p;
+        email = e;
+        motDePasseHache = m;
+        telephone = t;
+        dateInscription = LocalDateTime.now();
+        actif = true;
     }
     public Long getId() {
         return id;
     }
-    public String getLastName() {
-        return lastName;
+    public String getNom() {
+        return nom;
     }
-    public String getFirstName() {
-        return firstName;
+    public String getPrenom() {
+        return prenom;
     }
     public String getEmail() {
         return email;
     }
-    public String getPasswordHash() {
-        return passwordHash;
+    public String getMotDePasseHache() {
+        return motDePasseHache;
     }
-    public String getPhone() {
-        return phone;
+    public String getTelephone() {
+        return telephone;
     }
-    public LocalDateTime getRegistrationDate() {
-        return registrationDate;
+    public LocalDateTime getDateInscription() {
+        return dateInscription;
     }
-    public boolean isActive() {
-        return active;
+    public boolean isActif() {
+        return actif;
     }
 
 }

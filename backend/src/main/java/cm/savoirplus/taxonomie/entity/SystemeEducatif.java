@@ -1,6 +1,5 @@
 package cm.savoirplus.taxonomie.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,23 +12,22 @@ public class SystemeEducatif {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nom")
-    private String name;
+    private String nom;
 
     protected SystemeEducatif() {
         // requis par JPA
     }
 
-    public SystemeEducatif(Long id, String name) {
+    public SystemeEducatif(Long id, String nom) {
         this.id = id;
-        this.name = name;
+        this.nom = nom;
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public String getNom() {
+        return nom;
     }
 }

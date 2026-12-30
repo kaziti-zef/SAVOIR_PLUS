@@ -15,32 +15,32 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    private final UtilisateurRepository userRepository;
-    private final ClasseService classService;
+    private final UtilisateurRepository utilisateurRepository;
+    private final ClasseService classeService;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthServiceImpl(UtilisateurRepository userRepository,
-                           ClasseService classService,
+    public AuthServiceImpl(UtilisateurRepository utilisateurRepository,
+                           ClasseService classeService,
                            PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.classService = classService;
+        this.utilisateurRepository = utilisateurRepository;
+        this.classeService = classeService;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     @Transactional
-    public EleveResponse register(InscriptionRequest request) {
+    public EleveResponse inscrire(InscriptionRequest demande) {
         // Lance RessourceIntrouvableException (404) si la classe n'existe pas.
-        Classe schoolClass = classService.findById(request.classId());
+        Classe classe = classeService.trouver(demande.classeId());
 
-        if (userRepository.existsByEmailIgnoreCase(request.email())) {
-            throw new RegleMetierException("An account already exists with this email.");
+        if (utilisateurRepository.existsByEmailIgnoreCase(demande.email())) {
+            throw new RegleMetierException("Un compte existe déjà avec cet e-mail.");
         }
 
-        String passwordHash = passwordEncoder.encode(request.password());
-        Eleve student = new Eleve(request.lastName(), request.firstName(), request.email(),
-                passwordHash, request.phone(), schoolClass);
+        String hache = passwordEncoder.encode(demande.motDePasse());
+        Eleve eleve = new Eleve(demande.nom(), demande.prenom(), demande.email(),
+                hache, demande.telephone(), classe);
 
-        return EleveResponse.from(userRepository.save(student));
+        return EleveResponse.depuis(utilisateurRepository.save(eleve));
     }
 }

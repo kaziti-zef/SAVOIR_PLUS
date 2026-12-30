@@ -16,31 +16,31 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class MatiereServiceImpl implements MatiereService {
 
-    private final MatiereRepository subjects;
-    private final SystemeEducatifRepository systems;
+    private final MatiereRepository matieres;
+    private final SystemeEducatifRepository systemes;
 
-    public MatiereServiceImpl(MatiereRepository subjects, SystemeEducatifRepository systems) {
-        this.subjects = subjects;
-        this.systems = systems;
+    public MatiereServiceImpl(MatiereRepository matieres, SystemeEducatifRepository systemes) {
+        this.matieres = matieres;
+        this.systemes = systemes;
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<MatiereResponse> list(Long systemId) {
-        List<Matiere> result = systemId == null
-                ? subjects.findAllByOrderByNameAsc()
-                : subjects.findBySystemIdOrderByNameAsc(systemId);
-        return result.stream().map(MatiereResponse::from).toList();
+    public List<MatiereResponse> lister(Long systemeId) {
+        List<Matiere> resultat = systemeId == null
+                ? matieres.findAllByOrderByNomAsc()
+                : matieres.findBySystemeIdOrderByNomAsc(systemeId);
+        return resultat.stream().map(MatiereResponse::depuis).toList();
     }
 
     @Override
     @Transactional
-    public MatiereResponse create(MatiereRequest request) {
-        SystemeEducatif system = systems.findById(request.systemId())
-                .orElseThrow(() -> new RessourceIntrouvableException("This education system does not exist."));
-        if (subjects.existsBySystemIdAndCode(system.getId(), request.code())) {
-            throw new RegleMetierException("A subject already uses this code in this education system.");
+    public MatiereResponse creer(MatiereRequest demande) {
+        SystemeEducatif systeme = systemes.findById(demande.systemeId())
+                .orElseThrow(() -> new RessourceIntrouvableException("Ce système éducatif n'existe pas."));
+        if (matieres.existsBySystemeIdAndCode(systeme.getId(), demande.code())) {
+            throw new RegleMetierException("Une matière utilise déjà ce code dans ce système éducatif.");
         }
-        return MatiereResponse.from(subjects.save(new Matiere(request.name(), request.code(), system)));
+        return MatiereResponse.depuis(matieres.save(new Matiere(demande.nom(), demande.code(), systeme)));
     }
 }

@@ -5,21 +5,21 @@ import cm.savoirplus.utilisateur.entity.Eleve;
 /** Ce que le serveur renvoie apres l'inscription, sans mot de passe. */
 public record EleveResponse(
         Long id,
-        String lastName,
-        String firstName,
+        String nom,
+        String prenom,
         String email,
-        String phone,
-        Long classId,
-        String className) {
+        String telephone,
+        Long classeId,
+        String classeNom) {
 
-    public static EleveResponse from(Eleve e) {
+    public static EleveResponse depuis(Eleve e) {
         return new EleveResponse(
                 e.getId(),
-                e.getLastName(),
-                e.getFirstName(),
+                e.getNom(),
+                e.getPrenom(),
                 e.getEmail(),
-                e.getPhone(),
-                e.getSchoolClass().getId(),
-                e.getSchoolClass().getName());
+                e.getTelephone(),
+                e.getClasse().getId(),
+                e.getClasse().getNom());
     }
 }

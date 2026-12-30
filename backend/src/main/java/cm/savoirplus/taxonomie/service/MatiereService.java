@@ -6,8 +6,8 @@ import java.util.List;
 
 public interface MatiereService {
 
-    /** Les matieres par ordre alphabetique, d'un seul systeme educatif si systemId est fourni. */
-    List<MatiereResponse> list(Long systemId);
+    /** Les matieres par ordre alphabetique, d'un seul systeme educatif si systemeId est fourni. */
+    List<MatiereResponse> lister(Long systemeId);
 
-    MatiereResponse create(MatiereRequest request);
+    MatiereResponse creer(MatiereRequest demande);
 }

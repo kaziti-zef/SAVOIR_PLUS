@@ -1,12 +1,10 @@
 package cm.savoirplus.taxonomie.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
@@ -16,12 +14,10 @@ public class TypeEnseignement {
     private Long id;
     
     private String code;
-    @Column(name = "nom")
-    private String name;
+    private String nom;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "systeme_id")
-    private SystemeEducatif system;
+    private SystemeEducatif systeme;
 
     protected TypeEnseignement() {
         // requis par JPA
@@ -30,8 +26,8 @@ public class TypeEnseignement {
     public TypeEnseignement(Long i, String c, String n, SystemeEducatif sys){
         id = i;
         code = c;
-        name = n;
-        system = sys;
+        nom = n;
+        systeme = sys;
     }
 
     public Long getId() {
@@ -42,12 +38,12 @@ public class TypeEnseignement {
         return code;
     }
 
-    public String getName() {
-        return name;
+    public String getNom() {
+        return nom;
     }
 
-    public SystemeEducatif getSystem() {
-        return system;
+    public SystemeEducatif getSysteme() {
+        return systeme;
     }
 
 }

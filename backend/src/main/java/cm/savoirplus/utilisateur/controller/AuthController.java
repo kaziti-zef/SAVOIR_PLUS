@@ -21,7 +21,7 @@ public class AuthController {
 
     @PostMapping("/api/auth/inscription")
     @ResponseStatus(HttpStatus.CREATED)
-    public EleveResponse register(@Valid @RequestBody InscriptionRequest request) {
-        return authService.register(request);
+    public EleveResponse inscrire(@Valid @RequestBody InscriptionRequest demande) {
+        return authService.inscrire(demande);
     }
 }

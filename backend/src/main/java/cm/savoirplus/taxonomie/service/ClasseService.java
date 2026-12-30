@@ -7,8 +7,8 @@ import java.util.List;
 public interface ClasseService {
 
     /** Toutes les classes, avec leur systeme educatif. */
-    List<ClasseResponse> list();
+    List<ClasseResponse> lister();
 
     /** Lance RessourceIntrouvableException si la classe n'existe pas. */
-    Classe findById(Long id);
+    Classe trouver(Long id);
 }
