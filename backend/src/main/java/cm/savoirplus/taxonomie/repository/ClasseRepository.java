@@ -1,0 +1,17 @@
+package cm.savoirplus.taxonomie.repository;
+
+import cm.savoirplus.taxonomie.entity.Classe;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+public interface ClasseRepository extends JpaRepository<Classe, Long>{
+    @Query("""
+            select c from Classe c
+            join fetch c.cycle cy
+            join fetch cy.typeEnseignement t
+            join fetch t.systeme s
+            order by s.id, t.id, cy.ordre, c.ordre, c.nom
+            """)
+    List<Classe> listerAvecSysteme();
+}
