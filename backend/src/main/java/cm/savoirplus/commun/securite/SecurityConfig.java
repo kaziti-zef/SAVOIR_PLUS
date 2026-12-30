@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/matieres").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/lecons/*/visionnage").hasRole("ELEVE")
                         .anyRequest().authenticated())
                 .httpBasic(basic -> basic.authenticationEntryPoint(nonIdentifie))
                 .exceptionHandling(e -> e.authenticationEntryPoint(nonIdentifie))
