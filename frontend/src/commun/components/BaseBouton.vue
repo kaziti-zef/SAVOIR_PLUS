@@ -1,20 +1,20 @@
 <template>
-  <button class="bouton"><slot /></button>
+  <button class="button"><slot /></button>
 </template>
 
 <style scoped>
-.bouton {
+.button {
   min-height: 44px;
-  padding: var(--espace-s) var(--espace-m);
+  padding: var(--space-s) var(--space-m);
   border: 0;
-  border-radius: var(--rayon);
+  border-radius: var(--radius);
   font: inherit;
   font-weight: 600;
-  color: var(--couleur-sur-primaire);
-  background: var(--couleur-primaire);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
   cursor: pointer;
 }
-.bouton:disabled {
+.button:disabled {
   opacity: 0.6;
   cursor: default;
 }

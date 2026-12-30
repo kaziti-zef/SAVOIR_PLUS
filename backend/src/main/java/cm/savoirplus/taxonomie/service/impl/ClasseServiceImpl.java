@@ -19,14 +19,14 @@ public class ClasseServiceImpl implements ClasseService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ClasseResponse> lister() {
-        return classes.listerAvecSysteme().stream().map(ClasseResponse::depuis).toList();
+    public List<ClasseResponse> list() {
+        return classes.findAllWithSystem().stream().map(ClasseResponse::from).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Classe trouver(Long id){
+    public Classe findById(Long id){
         return classes.findById(id)
-                    .orElseThrow(() -> new RessourceIntrouvableException("Cette classe n'existe pas."));
+                    .orElseThrow(() -> new RessourceIntrouvableException("This class does not exist."));
     }
 }

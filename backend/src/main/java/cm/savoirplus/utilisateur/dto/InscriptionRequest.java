@@ -7,27 +7,27 @@ import jakarta.validation.constraints.Size;
 
 /** Ce que le formulaire d'inscription envoie. */
 public record InscriptionRequest(
-        @NotBlank(message = "Le nom est obligatoire.")
-        @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères.")
-        String nom,
+        @NotBlank(message = "Last name is required.")
+        @Size(max = 100, message = "Last name must not exceed 100 characters.")
+        String lastName,
 
-        @NotBlank(message = "Le prénom est obligatoire.")
-        @Size(max = 100, message = "Le prénom ne doit pas dépasser 100 caractères.")
-        String prenom,
+        @NotBlank(message = "First name is required.")
+        @Size(max = 100, message = "First name must not exceed 100 characters.")
+        String firstName,
 
-        @NotBlank(message = "L'e-mail est obligatoire.")
-        @Email(message = "L'e-mail n'est pas valide.")
-        @Size(max = 255, message = "L'e-mail ne doit pas dépasser 255 caractères.")
+        @NotBlank(message = "Email is required.")
+        @Email(message = "Email is not valid.")
+        @Size(max = 255, message = "Email must not exceed 255 characters.")
         String email,
 
-        @NotBlank(message = "Le téléphone est obligatoire.")
-        @Size(max = 20, message = "Le téléphone ne doit pas dépasser 20 caractères.")
-        String telephone,
+        @NotBlank(message = "Phone number is required.")
+        @Size(max = 20, message = "Phone number must not exceed 20 characters.")
+        String phone,
 
-        @NotBlank(message = "Le mot de passe est obligatoire.")
-        @Size(min = 8, max = 72, message = "Le mot de passe doit contenir entre 8 et 72 caractères.")
-        String motDePasse,
+        @NotBlank(message = "Password is required.")
+        @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters.")
+        String password,
 
-        @NotNull(message = "La classe est obligatoire.")
-        Long classeId) {
+        @NotNull(message = "Class is required.")
+        Long classId) {
 }

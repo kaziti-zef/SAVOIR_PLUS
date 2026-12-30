@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ClasseController {
 
-    private final ClasseService classeService;
+    private final ClasseService classService;
 
-    public ClasseController(ClasseService classeService) {
-        this.classeService = classeService;
+    public ClasseController(ClasseService classService) {
+        this.classService = classService;
     }
 
     @GetMapping("/api/classes")
-    List<ClasseResponse> lister() {
-        return classeService.lister();
+    List<ClasseResponse> list() {
+        return classService.list();
     }
 }

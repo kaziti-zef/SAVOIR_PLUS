@@ -27,18 +27,18 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        HttpStatusEntryPoint nonIdentifie = new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED);
+        HttpStatusEntryPoint unauthenticated = new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED);
         return http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable()) // inutile : pas de session ni de cookie
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(regles -> regles
+                .authorizeHttpRequests(rules -> rules
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/matieres", "/api/classes").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
-                .httpBasic(basic -> basic.authenticationEntryPoint(nonIdentifie))
-                .exceptionHandling(e -> e.authenticationEntryPoint(nonIdentifie))
+                .httpBasic(basic -> basic.authenticationEntryPoint(unauthenticated))
+                .exceptionHandling(e -> e.authenticationEntryPoint(unauthenticated))
                 .build();
     }
 
@@ -49,12 +49,12 @@ public class SecurityConfig {
 
     @Bean
     UserDetailsService userDetailsService(DataSource dataSource) {
-        JdbcDaoImpl utilisateurs = new JdbcDaoImpl();
-        utilisateurs.setDataSource(dataSource);
-        utilisateurs.setUsersByUsernameQuery(
+        JdbcDaoImpl users = new JdbcDaoImpl();
+        users.setDataSource(dataSource);
+        users.setUsersByUsernameQuery(
                 "SELECT email, mot_de_passe_hache, actif FROM utilisateur WHERE lower(email) = lower(?)");
-        utilisateurs.setAuthoritiesByUsernameQuery(
+        users.setAuthoritiesByUsernameQuery(
                 "SELECT email, 'ROLE_' || role FROM utilisateur WHERE lower(email) = lower(?)");
-        return utilisateurs;
+        return users;
     }
 }

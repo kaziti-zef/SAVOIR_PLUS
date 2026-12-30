@@ -6,10 +6,10 @@
 
 body {
   margin: 0;
-  font-family: var(--police);
+  font-family: var(--font);
   line-height: 1.5;
-  color: var(--couleur-texte);
-  background: var(--couleur-fond);
+  color: var(--color-text);
+  background: var(--color-background);
 }
 
 h1,
@@ -20,7 +20,7 @@ p {
 }
 
 a {
-  color: var(--couleur-primaire);
+  color: var(--color-primary);
 }
 
 img,

@@ -1,44 +1,44 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { listerMatieres } from '../api/matiereApi'
+import { listSubjects } from '../api/matiereApi'
 import CarteMatiere from '../components/CarteMatiere.vue'
 
-const matieres = ref([])
-const chargement = ref(true)
-const erreur = ref('')
+const subjects = ref([])
+const loading = ref(true)
+const error = ref('')
 
 onMounted(async () => {
   try {
-    matieres.value = await listerMatieres()
+    subjects.value = await listSubjects()
   } catch (e) {
-    erreur.value = e.message
+    error.value = e.message
   } finally {
-    chargement.value = false
+    loading.value = false
   }
 })
 </script>
 
 <template>
   <h1>Matières</h1>
-  <p v-if="chargement">Chargement…</p>
-  <p v-else-if="erreur" class="erreur" role="alert">{{ erreur }}</p>
-  <p v-else-if="!matieres.length">Aucune matière pour le moment.</p>
-  <div v-else class="grille">
-    <CarteMatiere v-for="matiere in matieres" :key="matiere.id" :matiere="matiere" />
+  <p v-if="loading">Loading…</p>
+  <p v-else-if="error" class="error" role="alert">{{ error }}</p>
+  <p v-else-if="!subjects.length">No subjects yet.</p>
+  <div v-else class="grid">
+    <CarteMatiere v-for="subject in subjects" :key="subject.id" :subject="subject" />
   </div>
 </template>
 
 <style scoped>
-.grille {
+.grid {
   display: grid;
-  gap: var(--espace-m);
-  margin-top: var(--espace-m);
+  gap: var(--space-m);
+  margin-top: var(--space-m);
 }
-.erreur {
-  color: var(--couleur-danger);
+.error {
+  color: var(--color-danger);
 }
 @media (min-width: 768px) {
-  .grille {
+  .grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }

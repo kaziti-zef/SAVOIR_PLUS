@@ -14,22 +14,22 @@ public class GestionErreurs {
 
     @ExceptionHandler(RessourceIntrouvableException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    ErreurResponse introuvable(RessourceIntrouvableException e) {
+    ErreurResponse notFound(RessourceIntrouvableException e) {
         return new ErreurResponse(e.getMessage(), Map.of());
     }
 
     @ExceptionHandler(RegleMetierException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    ErreurResponse regleMetier(RegleMetierException e) {
+    ErreurResponse businessRule(RegleMetierException e) {
         return new ErreurResponse(e.getMessage(), Map.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    ErreurResponse champsInvalides(MethodArgumentNotValidException e) {
-        Map<String, String> champs = new LinkedHashMap<>();
+    ErreurResponse invalidFields(MethodArgumentNotValidException e) {
+        Map<String, String> fields = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors()
-                .forEach(f -> champs.putIfAbsent(f.getField(), f.getDefaultMessage()));
-        return new ErreurResponse("Certains champs sont invalides.", champs);
+                .forEach(f -> fields.putIfAbsent(f.getField(), f.getDefaultMessage()));
+        return new ErreurResponse("Some fields are invalid.", fields);
     }
 }

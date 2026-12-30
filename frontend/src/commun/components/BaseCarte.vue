@@ -1,12 +1,12 @@
 <template>
-  <article class="carte"><slot /></article>
+  <article class="card"><slot /></article>
 </template>
 
 <style scoped>
-.carte {
-  padding: var(--espace-m);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon);
-  background: var(--couleur-surface);
+.card {
+  padding: var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 </style>
