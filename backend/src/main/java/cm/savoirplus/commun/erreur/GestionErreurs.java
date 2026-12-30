@@ -18,6 +18,12 @@ public class GestionErreurs {
         return new ErreurResponse(e.getMessage(), Map.of());
     }
 
+    @ExceptionHandler(AccesRefuseException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    ErreurResponse accesRefuse(AccesRefuseException e) {
+        return new ErreurResponse(e.getMessage(), Map.of());
+    }
+
     @ExceptionHandler(RegleMetierException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     ErreurResponse regleMetier(RegleMetierException e) {
