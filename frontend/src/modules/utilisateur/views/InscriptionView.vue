@@ -2,39 +2,39 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import BaseBouton from '@/commun/components/BaseBouton.vue'
 import BaseChamp from '@/commun/components/BaseChamp.vue'
-import { listClasses } from '@/modules/taxonomie/api/classeApi'
+import { listClasses } from '@/modules/taxonameie/api/classeApi'
 import { register } from '../api/authApi'
  
-const formulaire = reactive({
-  nom: '',
-  prenom: '',
+const form = reactive({
+  lastName: '',
+  firstName: '',
   email: '',
-  telephone: '',
-  motDePasse: '',
-  classeId: null,
+  phone: '',
+  password: '',
+  classId: null,
 })
  
 const classes = ref([])
-const systemeId = ref(null) // sert a filtrer les classes
-const champs = ref({}) // les erreurs, champ par champ
+const systemId = ref(null) // sert a filtrer les classes
+const fields = ref({}) // les erreurs, champ par champ
 const message = ref('') // l'erreur generale
-const envoi = ref(false)
-const reussi = ref(false)
+const sending = ref(false)
+const success = ref(false)
  
 const systemes = computed(() => {
-  const parId = new Map()
+  const byId = new Map()
   for (const c of classes.value) {
-    parId.set(c.systemeId, c.systemeNom)
+    byId.set(c.systemeId, c.systemName)
   }
-  return [...parId].map(([id, nom]) => ({ id, nom }))
+  return [...byId].map(([id, name]) => ({ id, name }))
 })
  
-const classesProposees = computed(() =>
-  classes.value.filter((c) => c.systemeId === systemeId.value),
+const availableClasses = computed(() =>
+  classes.value.filter((c) => c.systemId === systemId.value),
 )
  
-watch(systemeId, () => {
-  formulaire.classeId = null
+watch(systemId, () => {
+  form.classId = null
 })
  
 onMounted(async () => {
@@ -46,17 +46,17 @@ onMounted(async () => {
 })
  
 async function submit() {
-  champs.value = {}
+  fields.value = {}
   message.value = ''
-  envoi.value = true
+  sending.value = true
   try {
-    await register(formulaire)
-    reussi.value = true
+    await register(form)
+    success.value = true
   } catch (e) {
-    champs.value = e.champs
+    fields.value = e.fields
     message.value = e.message
   } finally {
-    envoi.value = false
+    sending.value = false
   }
 }
 </script>
@@ -65,50 +65,40 @@ async function submit() {
   <main class="page">
     <h1>Créer un compte</h1>
  
-    <p v-if="reussi" role="status">Votre compte est créé. Vous pouvez vous connecter.</p>
+    <p v-if="success" role="status">Your account has been created. You can log in now.</p>
  
-    <form v-else class="formulaire" novalidate @submit.prevent="submit">
-      <p v-if="message" class="erreur" role="alert">{{ message }}</p>
+    <form v-else class="form" novalidate @submit.prevent="submit">
+      <p v-if="message" class="error" role="alert">{{ message }}</p>
  
-      <BaseChamp v-model="formulaire.nom" libelle="Nom" :erreur="champs.nom" />
-      <BaseChamp v-model="formulaire.prenom" libelle="Prénom" :erreur="champs.prenom" />
-      <BaseChamp v-model="formulaire.email" libelle="E-mail" type="email" :erreur="champs.email" />
-      <BaseChamp
-        v-model="formulaire.telephone"
-        libelle="Téléphone"
-        type="tel"
-        :erreur="champs.telephone"
-      />
-      <BaseChamp
-        v-model="formulaire.motDePasse"
-        libelle="Mot de passe"
-        type="password"
-        :erreur="champs.motDePasse"
-      />
+      <BaseChamp v-model="form.name" libelle="nom" :error="fields.name" />
+      <BaseChamp v-model="form.firstName" libelle="prenom" :error="fields.firstName" />
+      <BaseChamp v-model="form.email" libelle="E-mail" type="email" :error="fields.email" />
+      <BaseChamp v-model="form.phone" libelle="Téléphone" type="tel" :error="fields.phone" />
+      <BaseChamp v-model="form.password" libelle="Mot de passe" type="password" :error="fields.password" />
  
-      <div class="champ">
-        <label for="systeme">Système éducatif</label>
-        <select id="systeme" v-model="systemeId">
+      <div class="field">
+        <label for="system">Système éducatif</label>
+        <select id="system" v-model="systemId">
           <option :value="null" disabled>Choisir un système</option>
-          <option v-for="s in systemes" :key="s.id" :value="s.id">{{ s.nom }}</option>
+          <option v-for="s in systems" :key="s.id" :value="s.id">{{ s.name }}</option>
         </select>
       </div>
  
-      <div class="champ">
-        <label for="classe">Classe</label>
+      <div class="field">
+        <label for="class">Classe</label>
         <select
-          id="classe"
-          v-model="formulaire.classeId"
-          :disabled="!systemeId"
-          :aria-invalid="!!champs.classeId"
+          id="class"
+          v-model="form.classId"
+          :disabled="!systemId"
+          :aria-invalid="!!fields.classId"
         >
-          <option :value="null" disabled>Choisir une classe</option>
-          <option v-for="c in classesProposees" :key="c.id" :value="c.id">{{ c.nom }}</option>
+          <option :value="null" disabled>Choisir une class</option>
+          <option v-for="c in availableClasses" :key="c.id" :value="c.id">{{ c.name }}</option>
         </select>
-        <p v-if="champs.classeId" class="erreur">{{ champs.classeId }}</p>
+        <p v-if="fields.classId" class="error">{{ fields.classId }}</p>
       </div>
  
-      <BaseBouton :disabled="envoi">Créer mon compte</BaseBouton>
+      <BaseBouton :disabled="sending">Créer mon compte</BaseBouton>
     </form>
   </main>
 </template>
@@ -117,28 +107,28 @@ async function submit() {
 .page {
   max-width: 480px;
   margin: 0 auto;
-  padding: var(--espace-m);
+  padding: var(--space-m);
 }
-.formulaire {
+.form {
   display: grid;
   gap: var(--espace-m);
   margin-top: var(--espace-m);
 }
-.champ {
+.field {
   display: grid;
   gap: 4px;
 }
 select {
   min-height: 44px;
   padding: var(--espace-s);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   font: inherit;
   color: inherit;
-  background: var(--couleur-surface);
+  background: var(--color-surface);
 }
-.erreur {
-  color: var(--couleur-danger);
+.error {
+  color: var(--color-danger);
 }
 </style>
  

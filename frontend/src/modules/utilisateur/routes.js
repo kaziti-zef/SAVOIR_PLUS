@@ -2,7 +2,7 @@
 export default [
   {
     path: '/inscription',
-    name: 'inscription',
+    name: 'register',
     component: () => import('./views/InscriptionView.vue'),
   },
 ]
