@@ -31,15 +31,15 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public EleveResponse inscrire(InscriptionRequest demande) {
         // Lance RessourceIntrouvableException (404) si la classe n'existe pas.
-        Classe classe = classeService.trouver(demande.classeId());
+        Classe classe = classeService.trouver(demande.classId());
 
         if (utilisateurRepository.existsByEmailIgnoreCase(demande.email())) {
             throw new RegleMetierException("Un compte existe déjà avec cet e-mail.");
         }
 
-        String hache = passwordEncoder.encode(demande.motDePasse());
-        Eleve eleve = new Eleve(demande.nom(), demande.prenom(), demande.email(),
-                hache, demande.telephone(), classe);
+        String hache = passwordEncoder.encode(demande.password());
+        Eleve eleve = new Eleve(demande.lastName(), demande.firstName(), demande.email(),
+                hache, demande.phone(), classe);
 
         return EleveResponse.depuis(utilisateurRepository.save(eleve));
     }

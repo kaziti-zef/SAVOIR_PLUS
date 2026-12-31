@@ -9,11 +9,11 @@ import jakarta.validation.constraints.Size;
 public record InscriptionRequest(
         @NotBlank(message = "Le nom est obligatoire.")
         @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères.")
-        String nom,
+        String lastName,
 
         @NotBlank(message = "Le prénom est obligatoire.")
         @Size(max = 100, message = "Le prénom ne doit pas dépasser 100 caractères.")
-        String prenom,
+        String firstName,
 
         @NotBlank(message = "L'e-mail est obligatoire.")
         @Email(message = "L'e-mail n'est pas valide.")
@@ -22,12 +22,12 @@ public record InscriptionRequest(
 
         @NotBlank(message = "Le téléphone est obligatoire.")
         @Size(max = 20, message = "Le téléphone ne doit pas dépasser 20 caractères.")
-        String telephone,
+        String phone,
 
         @NotBlank(message = "Le mot de passe est obligatoire.")
         @Size(min = 8, max = 72, message = "Le mot de passe doit contenir entre 8 et 72 caractères.")
-        String motDePasse,
+        String password,
 
         @NotNull(message = "La classe est obligatoire.")
-        Long classeId) {
+        Long classId) {
 }

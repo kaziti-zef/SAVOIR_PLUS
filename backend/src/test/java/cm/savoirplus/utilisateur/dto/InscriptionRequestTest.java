@@ -36,13 +36,13 @@ class InscriptionRequestTest {
     @Test
     void exigeTousLesChamps() {
         assertThat(champsRefuses(new InscriptionRequest(null, null, null, null, null, null)))
-                .containsExactlyInAnyOrder("nom", "prenom", "email", "telephone", "motDePasse", "classeId");
+                .containsExactlyInAnyOrder("lastName", "firstName", "email", "phone", "password", "classId");
     }
 
     @Test
     void refuseLesChampsRemplisDEspaces() {
         assertThat(champsRefuses(new InscriptionRequest("  ", "  ", "  ", "  ", "          ", 1L)))
-                .containsExactlyInAnyOrder("nom", "prenom", "email", "telephone", "motDePasse");
+                .containsExactlyInAnyOrder("lastName", "firstName", "email", "phone", "password");
     }
 
     @Test
@@ -52,7 +52,7 @@ class InscriptionRequestTest {
 
     @Test
     void refuseUnMotDePasseTropCourt() {
-        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(7)))).containsExactly("motDePasse");
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(7)))).containsExactly("password");
         assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(8)))).isEmpty();
     }
 
@@ -60,7 +60,7 @@ class InscriptionRequestTest {
     @Test
     void refuseUnMotDePasseTropLong() {
         assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(72)))).isEmpty();
-        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(73)))).containsExactly("motDePasse");
+        assertThat(champsRefuses(demande("lea@test.cm", "699000000", "a".repeat(73)))).containsExactly("password");
     }
 
     /** Les limites sont celles des colonnes de la table utilisateur. */
@@ -68,7 +68,7 @@ class InscriptionRequestTest {
     void refuseCeQuiDepasseLaTailleDesColonnes() {
         assertThat(champsRefuses(new InscriptionRequest(
                 "a".repeat(101), "a".repeat(101), "lea@test.cm", "6".repeat(21), "Secret123", 1L)))
-                .containsExactlyInAnyOrder("nom", "prenom", "telephone");
+                .containsExactlyInAnyOrder("lastName", "firstName", "phone");
     }
 
     private static InscriptionRequest demande(String email, String telephone, String motDePasse) {
