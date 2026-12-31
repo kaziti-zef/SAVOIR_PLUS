@@ -20,3 +20,6 @@ server:
 
 savoirplus:
   front-url: ${FRONT_URL:http://localhost:5173}
+  token:
+    secret: ${JWT_SECRET:}   # vide : cle aleatoire a chaque demarrage
+    duration: 2h             # ensuite, il faut se reconnecter

@@ -32,4 +32,22 @@ public class GestionErreurs {
                 .forEach(f -> champs.putIfAbsent(f.getField(), f.getDefaultMessage()));
         return new ErreurResponse("Certains champs sont invalides.", champs);
     }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    ErreurResponse invalidCredentials(InvalidCredentialsException e) {
+        return new ErreurResponse(e.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(AccountDisabledException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    ErreurResponse accountDisabled(AccountDisabledException e) {
+        return new ErreurResponse(e.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(TooManyAttemptsException.class)
+    @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    ErreurResponse tooManyAttempts(TooManyAttemptsException e) {
+        return new ErreurResponse(e.getMessage(), Map.of());
+    }
 }

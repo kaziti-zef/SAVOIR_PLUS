@@ -65,7 +65,13 @@ Mot de passe commun : `Savoir2026!`
 | Élève | `anglophone@savoirplus.test` | Upper Sixth |
 | Élève désactivé (connexion refusée) | `desactive@savoirplus.test` | 6e |
 
-En attendant la page de connexion, les routes protégées se testent dans Postman avec l'autorisation **Basic Auth**.
+Pour tester une route protégée dans Postman :
+
+1. Envoyer `POST /api/auth/connexion` avec `{ "email": "eleve@savoirplus.test", "password": "Savoir2026!" }`.
+2. Copier le `token` reçu dans l'autorisation **Bearer Token** des autres requêtes. Il est valable 2 heures.
+
+Après 5 échecs de suite, un e-mail est bloqué 15 minutes. En local, `DELETE FROM tentative_connexion;` le débloque.
+Sans `JWT_SECRET` dans `.env`, il faut se reconnecter après chaque redémarrage du backend.
 
 ## Base de données
 
