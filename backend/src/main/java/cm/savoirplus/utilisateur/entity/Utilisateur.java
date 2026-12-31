@@ -1,5 +1,6 @@
 package cm.savoirplus.utilisateur.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,49 +18,55 @@ public abstract class Utilisateur  {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nom;
-    private String prenom;
+    @Column(name = "nom")
+    private String lastName;
+    @Column(name = "prenom")
+    private String firstName;
     private String email;
-    private String motDePasseHache;
-    private String telephone;
-    private LocalDateTime dateInscription;
-    private boolean actif;
+    @Column(name = "mot_de_passe_hache")
+    private String hashedPassword;
+    @Column(name = "telephone")
+    private String phone;
+    @Column(name = "date_inscription")
+    private LocalDateTime registeredAt;
+    @Column(name = "actif")
+    private boolean active;
     
     protected Utilisateur(){
     }
 
     protected Utilisateur(String n, String p, String e, String m, String t){
-        nom = n;
-        prenom = p;
+        lastName = n;
+        firstName = p;
         email = e;
-        motDePasseHache = m;
-        telephone = t;
-        dateInscription = LocalDateTime.now();
-        actif = true;
+        hashedPassword = m;
+        phone = t;
+        registeredAt = LocalDateTime.now();
+        active = true;
     }
     public Long getId() {
         return id;
     }
-    public String getNom() {
-        return nom;
+    public String getLastName() {
+        return lastName;
     }
-    public String getPrenom() {
-        return prenom;
+    public String getFirstName() {
+        return firstName;
     }
     public String getEmail() {
         return email;
     }
-    public String getMotDePasseHache() {
-        return motDePasseHache;
+    public String getHashedPassword() {
+        return hashedPassword;
     }
-    public String getTelephone() {
-        return telephone;
+    public String getPhone() {
+        return phone;
     }
-    public LocalDateTime getDateInscription() {
-        return dateInscription;
+    public LocalDateTime getRegisteredAt() {
+        return registeredAt;
     }
-    public boolean isActif() {
-        return actif;
+    public boolean isActive() {
+        return active;
     }
 
 }

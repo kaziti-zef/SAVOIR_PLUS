@@ -9,9 +9,9 @@ public interface ClasseRepository extends JpaRepository<Classe, Long>{
     @Query("""
             select c from Classe c
             join fetch c.cycle cy
-            join fetch cy.typeEnseignement t
-            join fetch t.systeme s
-            order by s.id, t.id, cy.ordre, c.ordre, c.nom
+            join fetch cy.educationType t
+            join fetch t.system s
+            order by s.id, t.id, cy.position, c.position, c.name
             """)
     List<Classe> listerAvecSysteme();
 }

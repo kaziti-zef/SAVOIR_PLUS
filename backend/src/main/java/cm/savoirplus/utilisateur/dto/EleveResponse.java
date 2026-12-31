@@ -15,11 +15,11 @@ public record EleveResponse(
     public static EleveResponse depuis(Eleve e) {
         return new EleveResponse(
                 e.getId(),
-                e.getNom(),
-                e.getPrenom(),
+                e.getLastName(),
+                e.getFirstName(),
                 e.getEmail(),
-                e.getTelephone(),
-                e.getClasse().getId(),
-                e.getClasse().getNom());
+                e.getPhone(),
+                e.getSchoolClass().getId(),
+                e.getSchoolClass().getName());
     }
 }

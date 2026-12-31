@@ -70,7 +70,7 @@ class AuthServiceImplTest {
 
         ArgumentCaptor<Eleve> enregistre = ArgumentCaptor.forClass(Eleve.class);
         verify(utilisateurs).save(enregistre.capture());
-        String hache = enregistre.getValue().getMotDePasseHache();
+        String hache = enregistre.getValue().getHashedPassword();
         assertThat(hache).isNotEqualTo(MOT_DE_PASSE);
         assertThat(encodeur.matches(MOT_DE_PASSE, hache)).isTrue();
     }
