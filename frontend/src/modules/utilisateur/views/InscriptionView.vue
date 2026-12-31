@@ -2,7 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import BaseBouton from '@/commun/components/BaseBouton.vue'
 import BaseChamp from '@/commun/components/BaseChamp.vue'
-import { listClasses } from '@/modules/taxonameie/api/classeApi'
+import { listClasses } from '@/modules/taxonomie/api/classeApi'
 import { register } from '../api/authApi'
  
 const form = reactive({
@@ -21,10 +21,10 @@ const message = ref('') // l'erreur generale
 const sending = ref(false)
 const success = ref(false)
  
-const systemes = computed(() => {
+const systems = computed(() => {
   const byId = new Map()
   for (const c of classes.value) {
-    byId.set(c.systemeId, c.systemName)
+    byId.set(c.systemId, c.systemName)
   }
   return [...byId].map(([id, name]) => ({ id, name }))
 })
@@ -53,7 +53,7 @@ async function submit() {
     await register(form)
     success.value = true
   } catch (e) {
-    fields.value = e.fields
+    fields.value = e.champs
     message.value = e.message
   } finally {
     sending.value = false
@@ -70,11 +70,11 @@ async function submit() {
     <form v-else class="form" novalidate @submit.prevent="submit">
       <p v-if="message" class="error" role="alert">{{ message }}</p>
  
-      <BaseChamp v-model="form.name" libelle="nom" :error="fields.name" />
-      <BaseChamp v-model="form.firstName" libelle="prenom" :error="fields.firstName" />
-      <BaseChamp v-model="form.email" libelle="E-mail" type="email" :error="fields.email" />
-      <BaseChamp v-model="form.phone" libelle="Téléphone" type="tel" :error="fields.phone" />
-      <BaseChamp v-model="form.password" libelle="Mot de passe" type="password" :error="fields.password" />
+      <BaseChamp v-model="form.lastName" libelle="nom" :erreur="fields.lastName" />
+      <BaseChamp v-model="form.firstName" libelle="prenom" :erreur="fields.firstName" />
+      <BaseChamp v-model="form.email" libelle="E-mail" type="email" :erreur="fields.email" />
+      <BaseChamp v-model="form.phone" libelle="Téléphone" type="tel" :erreur="fields.phone" />
+      <BaseChamp v-model="form.password" libelle="Mot de passe" type="password" :erreur="fields.password" />
  
       <div class="field">
         <label for="system">Système éducatif</label>
@@ -107,7 +107,7 @@ async function submit() {
 .page {
   max-width: 480px;
   margin: 0 auto;
-  padding: var(--space-m);
+  padding: var(--espace-m);
 }
 .form {
   display: grid;
@@ -121,14 +121,14 @@ async function submit() {
 select {
   min-height: 44px;
   padding: var(--espace-s);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
   font: inherit;
   color: inherit;
-  background: var(--color-surface);
+  background: var(--couleur-surface);
 }
 .error {
-  color: var(--color-danger);
+  color: var(--couleur-danger);
 }
 </style>
  
